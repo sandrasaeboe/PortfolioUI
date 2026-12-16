@@ -12,7 +12,7 @@ export const projects = [
   { id:0, index:'01', title:'Affinity', img:'/images/covers/affinity.jpg', role:'UX Research, Interaction Design, Prototyping', year:'2026',
     desc:"Bachelor's thesis in interaction design, written jointly with Andreas Hessel Lundberg: can a local, offline AI model support designers during the clustering step of affinity diagramming — without sending sensitive research data to the cloud? Built a working prototype and tested it across six usability sessions, surfacing three distinct ways designers wanted to use it.",
     tech:['Research through Design','Usability Testing','Figma','Python / Flask','Local AI (Ollama)'], what:'Structure, without giving up your data.', link: '/work/affinity' },
-  { id:1, index:'02', title:'RawYogaOlivia', img:'/images/covers/rawyogaolivia.png', role:'Brand Identity, Web Design, Frontend Development', year:'2026',
+  { id:1, index:'02', title:'RawYogaOlivia', img:'/images/covers/rawyogaolivia-intro.jpg', role:'Brand Identity, Web Design, Frontend Development', year:'2026',
     desc:'A visual identity and responsive website for an inclusive yoga practice, combining bold typography, coastal imagery and clear paths to classes and private booking.',
     tech:['React','Vite','CSS','Responsive Design'], what:'Real people. Real life. Real yoga.', link:'/work/rawyogaolivia' },
   { id:2, index:'03', title:'Motion', img:'/images/covers/motion.jpg', role:'Component Design, Frontend Engineering', year:'2026',

@@ -71,7 +71,9 @@ export default function useCarouselMotion(canvas,count,spread) {
     function resize(){measure();if(!spread)paint();}
     function wheel(e){
       if(spread||e.ctrlKey||e.metaKey||!window.matchMedia('(hover: hover) and (pointer: fine)').matches)return;
-      const raw=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!raw)return;
+      // Preserve vertical page scrolling over the gallery.
+      if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)&&!e.shiftKey)return;
+      const raw=e.shiftKey&&Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(!raw)return;
       e.preventDefault();
       const pixels=raw*(e.deltaMode===1?16:e.deltaMode===2?area.clientHeight:1);
       // One deliberate project change per gesture; ignore the momentum tail.

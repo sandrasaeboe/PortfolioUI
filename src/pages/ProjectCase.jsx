@@ -18,7 +18,7 @@ const cases = {
     title:'RawYogaOlivia', category:'Client project · Brand identity & web development · 2026',
     deck:'An inclusive yoga brand and responsive website built around a direct, human visual language.',
     facts:[['My role','Brand identity, web design & frontend development'],['Client','Olivia · Yoga teacher'],['Built with','React, Vite & CSS'],['Focus','Visual identity, classes & private booking']],
-    image:'/images/covers/rawyogaolivia.png', imageAlt:'RawYogaOlivia’s coastal yoga imagery, used in the website hero.', live:'https://rawyoga.vercel.app', next:{title:'Motion',slug:'motion'},
+    image:'/images/covers/rawyogaolivia-intro.jpg', imageAlt:'Coastal yoga photograph from the RawYogaOlivia introduction screen.', live:'https://rawyoga.vercel.app', next:{title:'Motion',slug:'motion'},
     sections:[
       ['The brief', ['Olivia needed a visual identity and website for a yoga practice that welcomes people of different bodies, moods and experience levels. The direction centred on making yoga feel approachable and human.','I developed the brand direction and built the responsive website, from the logo and palette to the page layouts and navigation.']],
       ['Visual identity', ['The identity combines bold, raw display typography with a muted palette of stone, earth and deep green. An abstract yoga figure connects the logo to the practice.','Coastal photography and generous spacing give the website a grounded feel. The strong type and simple navigation carry the same visual language across the experience.']],

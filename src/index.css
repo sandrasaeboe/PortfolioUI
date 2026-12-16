@@ -249,3 +249,81 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:#000}
 /* The cover carries Sandra's name; the opening curtain carries Portfolio. */
 .portfolio-cover.portfolio-entry h1{font-size:clamp(46px,11.6vw,225px)}
 @media(max-width:700px){.portfolio-cover.portfolio-entry h1{font-size:11.2vw}}
+
+/* Responsive sizing for the cover, gallery and project pages. */
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100% }
+:root{--gutter:clamp(18px,3.5vw,64px)}
+.site-header,.gallery-home,.case-page,.site-footer{min-width:0}
+.portfolio-cover.portfolio-entry{min-height:clamp(280px,52svh,700px)}
+.portfolio-entry h1{max-width:100%}
+.project-canvas{margin-inline:0;min-width:0}
+.project-explorer:not(.is-spread) .project-object{
+  width:min(68%,calc(clamp(250px,47svh,570px)*1.65));
+  height:96%;
+}
+.project-object[data-project="rawyogaolivia"] .project-artwork img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 63%;filter:none;
+}
+.is-spread .project-canvas{grid-template-columns:repeat(3,minmax(0,1fr));padding-inline:0;gap:32px 3%}
+.is-spread .project-artwork{height:auto;aspect-ratio:1.65}
+.is-spread .project-object{aspect-ratio:auto}
+.overview-caption{min-width:0;flex-wrap:wrap}
+.case-header h1{font-size:clamp(32px,8.4vw,150px);overflow-wrap:anywhere}
+.case-cover{padding:clamp(16px,4vw,64px)}
+.case-cover img,.case-figure img{height:auto;max-width:100%}
+.case-facts>*{min-width:0}
+.case-story-section>div{min-width:0}
+.project-choices{flex-wrap:wrap}
+.project-choices button,.layout-control,.quiet-nav button,.quiet-nav>a{min-height:44px}
+.quiet-nav button,.quiet-nav>a{display:inline-flex;align-items:center}
+.profile-panel{padding-bottom:max(40px,env(safe-area-inset-bottom))}
+
+@media(max-width:1000px){
+  .project-explorer:not(.is-spread) .project-object{
+    width:min(76%,calc(clamp(250px,47svh,570px)*1.65));
+  }
+  .is-spread .project-canvas{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .site-header{height:auto;min-height:68px;gap:12px;padding-block:8px}
+  .quiet-nav{gap:clamp(10px,3vw,20px)}
+  .quiet-nav button,.quiet-nav>a{padding-block:8px}
+  .portfolio-cover.portfolio-entry{min-height:clamp(240px,40svh,420px);padding:35px 0 95px}
+  .portfolio-entry .cover-bottom{bottom:15px}
+  .project-explorer{margin-top:24px;padding-top:16px}
+  .project-canvas{height:clamp(210px,35svh,380px);margin-inline:0}
+  .project-explorer:not(.is-spread) .project-object{
+    width:min(88%,calc(clamp(210px,35svh,380px)*1.65));height:92%;
+  }
+  .project-caption,.long-project-title{width:100%;column-gap:12px}
+  .caption-copy h2,.long-project-title .caption-copy h2{font-size:clamp(24px,6.8vw,34px)}
+  .caption-copy p{font-size:11px;max-width:none}
+  .project-case-link{font-size:11px;min-height:44px!important}
+  .project-choices{justify-content:flex-start;gap:0 18px}
+  .case-page{padding-top:20px}
+  .case-header{padding:32px 0}
+  .case-header h1{font-size:clamp(30px,8.4vw,60px);margin:14px 0 20px}
+  .case-deck{font-size:clamp(20px,5.5vw,26px)}
+  .case-facts{gap:20px 14px;margin-top:24px;padding-top:18px}
+  .case-cover{margin-bottom:28px}
+  .case-story-section{padding:26px 0;gap:16px}
+  .case-story-section h2{font-size:clamp(25px,7vw,34px)}
+  .case-story-section p{font-size:16px;line-height:1.65}
+  .site-footer{padding-block:20px;flex-wrap:wrap}
+}
+@media(max-width:520px){
+  .is-spread .project-canvas{grid-template-columns:1fr;gap:22px;padding:8px 0 16px}
+  .is-spread .overview-caption{display:flex}
+  .is-spread .overview-caption>span{text-align:left}
+  .profile-experience summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 12px}
+}
+@media(max-width:360px){
+  .wordmark{font-size:18px}
+  .quiet-nav{gap:9px;font-size:10px}
+  .project-choices{gap:0 14px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .portfolio-cover.portfolio-entry{min-height:210px;padding:25px 0 70px}
+  .project-canvas{height:220px}
+  .project-explorer:not(.is-spread) .project-object{height:90%}
+}

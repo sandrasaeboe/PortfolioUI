@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import CivicLogo from './CivicLogo';
 import useCarouselMotion from '../hooks/useCarouselMotion';
 const projects=[
-  {name:'RawYogaOlivia',slug:'rawyogaolivia',category:'Brand identity, web design & development',image:'rawyogaolivia.png'},
+  {name:'RawYogaOlivia',slug:'rawyogaolivia',category:'Brand identity, web design & development',image:'rawyogaolivia-intro.jpg'},
   {name:'Motion',slug:'motion',category:'Interaction & creative development',image:'motion.jpg'},
   {name:'Affinity',slug:'affinity',category:'Research & interaction design',image:'affinity.jpg'},
   {name:'Spiral',slug:'spiral',category:'Interface design & development',image:'spiral.jpg'},
@@ -56,7 +56,7 @@ export default function Work() {
       {projects.map((p,index)=>{
         let position=(index-active+projects.length)%projects.length;if(position>projects.length/2)position-=projects.length;
         const selected=index===active;
-        return <article key={p.slug} className={`project-object ${selected?'is-selected':''}`} data-position={position} style={{'--order':index}}>
+        return <article key={p.slug} className={`project-object ${selected?'is-selected':''}`} data-position={position} data-project={p.slug} style={{'--order':index}}>
           {spread||selected ? <Link className="project-artwork" to={`/work/${p.slug}`} aria-label={`View ${p.name} case study`} draggable="false" onClick={e=>{if(moved.current){e.preventDefault();moved.current=false;}}}><>{p.slug==='civic-watch'?<CivicLogo alt="Civic Watch — original spinning logo"/>:<img src={`/images/covers/${p.image}`} alt={`${p.name} project preview`} draggable="false" fetchPriority={index===0?'high':'auto'} />}</></Link> : <button type="button" className="project-artwork" aria-label={`Preview ${p.name}`} tabIndex={-1} onClick={()=>{if(!moved.current)select(index);moved.current=false;}}><>{p.slug==='civic-watch'?<CivicLogo alt=""/>:<img src={`/images/covers/${p.image}`} alt="" draggable="false" />}</></button>}
           {spread&&<div className="overview-caption"><h2>{p.name}</h2><span>{p.category}</span></div>}
         </article>;
