@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { CivicIdentity } from '../components/CivicLogo';
+import RawYogaCover from '../components/RawYogaCover';
 import CaseLayout, { StorySection } from '../components/CaseLayout';
 const cases = {
   'civic-watch': {
@@ -18,7 +19,7 @@ const cases = {
     title:'RawYogaOlivia', category:'Client project · Brand identity & web development · 2026',
     deck:'An inclusive yoga brand and responsive website built around a direct, human visual language.',
     facts:[['My role','Brand identity, web design & frontend development'],['Client','Olivia · Yoga teacher'],['Built with','React, Vite & CSS'],['Focus','Visual identity, classes & private booking']],
-    image:'/images/covers/rawyogaolivia-intro.jpg', imageAlt:'Coastal yoga photograph from the RawYogaOlivia introduction screen.', live:'https://rawyoga.vercel.app', next:{title:'Motion',slug:'motion'},
+    image:'/images/covers/rawyogaolivia-intro.jpg', imageAlt:'RawYogaOlivia introduction, with the original yoga mark and wordmark.', live:'https://rawyoga.vercel.app', next:{title:'Motion',slug:'motion'},
     sections:[
       ['The brief', ['Olivia needed a visual identity and website for a yoga practice that welcomes people of different bodies, moods and experience levels. The direction centred on making yoga feel approachable and human.','I developed the brand direction and built the responsive website, from the logo and palette to the page layouts and navigation.']],
       ['Visual identity', ['The identity combines bold, raw display typography with a muted palette of stone, earth and deep green. An abstract yoga figure connects the logo to the practice.','Coastal photography and generous spacing give the website a grounded feel. The strong type and simple navigation carry the same visual language across the experience.']],
@@ -56,5 +57,5 @@ export default function ProjectCase() {
   if (slug === 'emelinn') return <Navigate to="/work/rawyogaolivia" replace />;
   const project = cases[slug];
   if (!project) return <main className="not-found" id="main-content"><h1>Project not found.</h1><Link to="/#work" className="text-link">Back to selected work</Link></main>;
-  return <CaseLayout {...project} coverContent={slug==='civic-watch'?<CivicIdentity/>:undefined}>{slug==='civic-watch'&&<><div className="civic-screens">{[1,2,3,4].map(n=><img key={n} src={`/images/civic-watch/screen-${n}.png`} alt={`Original Civic Watch app concept, screen ${n}`} loading="lazy"/>)}</div></>}{project.sections.map(([title, paragraphs]) => <StorySection key={title} title={title}>{paragraphs.map(text => <p key={text}>{text}</p>)}</StorySection>)}</CaseLayout>;
+  return <CaseLayout {...project} coverContent={slug==='civic-watch'?<CivicIdentity/>:slug==='rawyogaolivia'?<RawYogaCover/>:undefined}>{slug==='civic-watch'&&<><div className="civic-screens">{[1,2,3,4].map(n=><img key={n} src={`/images/civic-watch/screen-${n}.png`} alt={`Original Civic Watch app concept, screen ${n}`} loading="lazy"/>)}</div></>}{project.sections.map(([title, paragraphs]) => <StorySection key={title} title={title}>{paragraphs.map(text => <p key={text}>{text}</p>)}</StorySection>)}</CaseLayout>;
 }

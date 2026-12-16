@@ -408,9 +408,6 @@ body,.profile-dialog{background:var(--stone-white)}
   letter-spacing:.015em;
   font-variant-numeric:tabular-nums;
 }
-.carousel-hint{display:flex;align-items:center;gap:8px}
-.carousel-hint::before{content:'↔';font-size:17px}
-.touch-hint{display:none}
 .project-explorer:not(.is-spread) .project-caption{
   width:var(--slide-width);
   margin:clamp(24px,3vw,48px) auto 22px;
@@ -441,10 +438,65 @@ body,.profile-dialog{background:var(--stone-white)}
   .project-explorer:not(.is-spread) .project-caption{margin-top:22px}
   .carousel-guide{font-size:11px}
 }
-@media(hover:none),(pointer:coarse){
-  .desktop-hint{display:none}
-  .touch-hint{display:inline}
-}
 @media(prefers-reduced-motion:reduce){
   .carousel-arrow{transition:none}
 }
+
+@font-face{
+  font-family:RawYogaDisplay;
+  src:url('./assets/rammetto-one.ttf') format('truetype');
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+.rawyoga-cover{
+  display:block;
+  position:relative;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  isolation:isolate;
+  container-type:inline-size;
+  background:#273d30;
+  color:#f3efe5;
+}
+.rawyoga-cover img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-height:none;
+  object-fit:cover;
+  object-position:50% 50%;
+}
+.rawyoga-cover::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(24,40,28,.22);
+  z-index:1;
+}
+.rawyoga-cover-name{
+  position:absolute;
+  top:8%;
+  left:0;
+  width:100%;
+  z-index:2;
+  text-align:center;
+  font:400 3.2cqw/1.1 RawYogaDisplay,Arial,sans-serif;
+  letter-spacing:-.075em;
+}
+.rawyoga-cover-mark{
+  position:absolute;
+  z-index:2;
+  top:50%;
+  left:50%;
+  width:70%;
+  height:75%;
+  transform:translate(-50%,-50%) rotate(-8deg);
+  fill:#f3efe5;
+}
+.project-object[data-project="rawyogaolivia"] .project-artwork img{object-position:50% 50%}
+.is-spread .rawyoga-cover img{object-fit:cover}
+.case-cover .rawyoga-cover{height:auto;aspect-ratio:1.65}
+.carousel-guide{justify-content:flex-end}
