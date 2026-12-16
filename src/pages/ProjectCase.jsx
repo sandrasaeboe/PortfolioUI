@@ -5,7 +5,7 @@ import RawYogaCover from '../components/RawYogaCover';
 import CaseLayout, { StorySection } from '../components/CaseLayout';
 const cases = {
   'civic-watch': {
-    title:'Civic Watch',category:'School project · Critical & interaction design · 2025',
+    title:'Civic Watch',category:'',
     deck:'A concept exploring crime reporting, local awareness and the social implications of digital safety tools.',
     facts:[['Context','School project'],['Approach','Critical & Disruptive Design'],['Concept','Community incident reporting'],['Original presentation','March 2025']],
     image:'/images/civic-watch/logo.svg',imageAlt:'Civic Watch — original visual identity.',next:{title:'RawYogaOlivia',slug:'rawyogaolivia'},
@@ -16,7 +16,7 @@ const cases = {
     ]
   },
   rawyogaolivia: {
-    title:'RawYogaOlivia', category:'Client project · Brand identity & web development · 2026',
+    title:'RawYogaOlivia', category:'',
     deck:'An inclusive yoga brand and responsive website built around a direct, human visual language.',
     facts:[['My role','Brand identity, web design & frontend development'],['Client','Olivia · Yoga teacher'],['Built with','React, Vite & CSS'],['Focus','Visual identity, classes & private booking']],
     image:'/images/covers/rawyogaolivia-intro.jpg', imageAlt:'RawYogaOlivia introduction, with the original yoga mark and wordmark.', live:'https://rawyoga.vercel.app', next:{title:'Motion',slug:'motion'},
@@ -28,7 +28,7 @@ const cases = {
     ]
   },
   motion: {
-    title:'Motion',category:'Independent project · Interaction & component design · 2026',
+    title:'Motion',category:'',
     deck:'Exploring how interfaces can feel responsive, physical and alive.',
     facts:[['My role','Interaction design & development'],['Context','Independent component library'],['Built with','React & JavaScript'],['Focus','Spring physics & reusable components']],
     image:'/images/covers/motion.jpg',imageAlt:'Motion’s component library, with interactive examples and a restrained interface.',live:'https://motion-ui-that-moves.vercel.app',next:{title:'Spiral',slug:'spiral'},
@@ -40,7 +40,7 @@ const cases = {
     ]
   },
   spiral: {
-    title:'Spiral',category:'Independent project · Interface design & development · 2026',
+    title:'Spiral',category:'',
     deck:'A personal exploration of journaling, reflection and moments of pause.',
     facts:[['My role','Interface design & full stack development'],['Context','Independent wellbeing concept'],['Built with','React, Groq API & serverless functions'],['Focus','Check-ins, journaling & breathing']],
     image:'/images/covers/spiral.jpg',imageAlt:'Spiral’s web interface for journaling and daily wellbeing check-ins.',live:'https://spiral-app-ss.vercel.app',next:{title:'Civic Watch',slug:'civic-watch'},
