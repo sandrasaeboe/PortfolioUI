@@ -351,7 +351,7 @@ body,.profile-dialog{background:var(--stone-white)}
 .carousel-frame{position:relative;min-width:0}
 .project-explorer:not(.is-spread) .carousel-frame{
   isolation:isolate;
-  background:radial-gradient(ellipse at 50% 20%,#363b52 0%,#24293e 54%,#171b2b 100%);
+  background:var(--stone-white);
 }
 .project-explorer:not(.is-spread) .carousel-frame::after{
   content:'';
@@ -359,7 +359,7 @@ body,.profile-dialog{background:var(--stone-white)}
   inset:0;
   z-index:2;
   pointer-events:none;
-  background:linear-gradient(90deg,rgba(23,27,43,.78),transparent 22%,transparent 78%,rgba(23,27,43,.78));
+  background:linear-gradient(90deg,var(--stone-white),transparent 18%,transparent 82%,var(--stone-white));
 }
 .project-explorer:not(.is-spread) .project-canvas{
   height:clamp(240px,37vw,600px);
@@ -386,14 +386,14 @@ body,.profile-dialog{background:var(--stone-white)}
   height:clamp(44px,4.2vw,64px);
   display:grid;
   place-items:center;
-  color:#f4f2e9;
-  background:rgba(23,27,43,.72);
-  border:1px solid rgba(244,242,233,.28);
+  color:#20201d;
+  background:var(--stone-white);
+  border:1px solid var(--line);
   border-radius:50%;
   transition:background .2s,border-color .2s;
 }
-.carousel-arrow:hover{background:#41475e;border-color:#f4f2e9}
-.carousel-arrow:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.carousel-arrow:hover{background:#dedcd4;border-color:#aaa89f}
+.carousel-arrow:focus-visible{outline:2px solid #20201d;outline-offset:3px}
 .carousel-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .carousel-previous{left:clamp(10px,2.5vw,40px)}
 .carousel-next{right:clamp(10px,2.5vw,40px)}
