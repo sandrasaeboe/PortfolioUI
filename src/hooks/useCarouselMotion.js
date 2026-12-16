@@ -31,20 +31,19 @@ export default function useCarouselMotion(canvas,count,spread) {
     const cards=[...area.querySelectorAll('.project-object')];
     const state=motor.current;
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-    let frame=0,lastTime=0,wheelTimer=0,wheelTravel=0,wheelCommitted=false,width=0,gap=.9,sideScale=.6;
+    let frame=0,lastTime=0,wheelTimer=0,wheelTravel=0,wheelCommitted=false,width=0,gap=24;
     function measure(){
       width=cards[0]?.offsetWidth||area.clientWidth*.55;
-      gap=window.innerWidth<=700?.95:window.innerWidth<=1000?.85:.9;
-      sideScale=window.innerWidth<=700?.55:window.innerWidth<=1000?.5:.6;
+      gap=parseFloat(window.getComputedStyle(area).columnGap)||24;
     }
     function paint(){
       for(let i=0;i<cards.length;i++){
         let distance=wrap(i-state.position+count/2,count)-count/2;
         const absolute=Math.abs(distance);
         const amount=ease(Math.min(1,absolute));
-        const scale=1-(1-sideScale)*amount;
-        const opacity=(1-.65*amount)*(1-ease(Math.max(0,Math.min(1,(absolute-1)/.8))));
-        cards[i].style.transform=`translate3d(calc(-50% + ${distance*width*gap}px),-50%,0) rotateY(${-Math.max(-1,Math.min(1,distance))*18}deg) scale(${scale})`;
+        const scale=1-.04*amount;
+        const opacity=(1-.42*amount)*(1-ease(Math.max(0,Math.min(1,(absolute-1)/.8))));
+        cards[i].style.transform=`translate3d(calc(-50% + ${distance*(width+gap)}px),-50%,0) scale(${scale})`;
         cards[i].style.opacity=String(opacity);
         cards[i].style.zIndex=String(100-Math.round(absolute*20));
         cards[i].style.pointerEvents=absolute<1.6?'auto':'none';

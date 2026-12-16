@@ -327,3 +327,124 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100% }
   .project-canvas{height:220px}
   .project-explorer:not(.is-spread) .project-object{height:90%}
 }
+
+/* A warm concrete-white canvas and a focused gallery. */
+:root{--stone-white:#eeede8;--line:#d5d3cc;--muted:#595852}
+body,.profile-dialog{background:var(--stone-white)}
+.case-cover{background:#e2e0d9}
+.portfolio-cover.portfolio-entry{
+  min-height:0;
+  padding:clamp(52px,7vw,120px) 0 clamp(30px,4vw,70px);
+  justify-content:flex-start;
+}
+.portfolio-entry .cover-bottom{
+  position:static;
+  margin-top:clamp(12px,1.8vw,30px);
+}
+.project-explorer{
+  --slide-width:min(58%,calc(clamp(240px,37vw,600px)*1.46));
+  margin-top:0;
+  padding-top:clamp(42px,6vw,100px);
+}
+.explorer-toolbar{margin-bottom:clamp(22px,3vw,48px)}
+.explorer-toolbar>span{font-size:clamp(18px,2vw,30px);letter-spacing:-.05em;text-transform:none}
+.carousel-frame{position:relative;min-width:0}
+.project-explorer:not(.is-spread) .carousel-frame{
+  isolation:isolate;
+  background:radial-gradient(ellipse at 50% 20%,#363b52 0%,#24293e 54%,#171b2b 100%);
+}
+.project-explorer:not(.is-spread) .carousel-frame::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(23,27,43,.78),transparent 22%,transparent 78%,rgba(23,27,43,.78));
+}
+.project-explorer:not(.is-spread) .project-canvas{
+  height:clamp(240px,37vw,600px);
+  column-gap:clamp(16px,2.4vw,36px);
+  perspective:none;
+}
+.project-explorer:not(.is-spread) .project-object{
+  width:var(--slide-width);
+  height:86%;
+}
+.project-explorer:not(.is-spread) .project-artwork{
+  transform:none;
+}
+.project-explorer:not(.is-spread) .project-artwork img{
+  filter:none;
+  pointer-events:none;
+}
+.carousel-arrow{
+  position:absolute;
+  z-index:3;
+  top:50%;
+  transform:translateY(-50%);
+  width:clamp(44px,4.2vw,64px);
+  height:clamp(44px,4.2vw,64px);
+  display:grid;
+  place-items:center;
+  color:#f4f2e9;
+  background:rgba(23,27,43,.72);
+  border:1px solid rgba(244,242,233,.28);
+  border-radius:50%;
+  transition:background .2s,border-color .2s;
+}
+.carousel-arrow:hover{background:#41475e;border-color:#f4f2e9}
+.carousel-arrow:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.carousel-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.carousel-previous{left:clamp(10px,2.5vw,40px)}
+.carousel-next{right:clamp(10px,2.5vw,40px)}
+.carousel-guide{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-top:14px;
+  font-size:12px;
+  color:var(--muted);
+  letter-spacing:.015em;
+  font-variant-numeric:tabular-nums;
+}
+.carousel-hint{display:flex;align-items:center;gap:8px}
+.carousel-hint::before{content:'↔';font-size:17px}
+.touch-hint{display:none}
+.project-explorer:not(.is-spread) .project-caption{
+  width:var(--slide-width);
+  margin:clamp(24px,3vw,48px) auto 22px;
+}
+.project-explorer:not(.is-spread) .project-navigation{
+  width:var(--slide-width);
+  margin-inline:auto;
+}
+@media(max-width:700px){
+  .portfolio-cover.portfolio-entry{padding:42px 0 25px}
+  .portfolio-entry .cover-bottom{margin-top:12px}
+  .project-explorer{
+    --slide-width:76%;
+    padding-top:38px;
+  }
+  .explorer-toolbar{margin-bottom:18px}
+  .project-explorer:not(.is-spread) .project-canvas{
+    height:clamp(190px,55vw,350px);
+    column-gap:14px;
+  }
+  .project-explorer:not(.is-spread) .project-object{height:82%}
+  .carousel-previous{left:5px}
+  .carousel-next{right:5px}
+  .carousel-arrow{width:44px;height:44px}
+  .carousel-arrow svg{width:19px;height:19px}
+  .project-explorer:not(.is-spread) .project-caption,
+  .project-explorer:not(.is-spread) .project-navigation{width:100%}
+  .project-explorer:not(.is-spread) .project-caption{margin-top:22px}
+  .carousel-guide{font-size:11px}
+}
+@media(hover:none),(pointer:coarse){
+  .desktop-hint{display:none}
+  .touch-hint{display:inline}
+}
+@media(prefers-reduced-motion:reduce){
+  .carousel-arrow{transition:none}
+}
