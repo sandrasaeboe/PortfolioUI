@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import CivicLogo from './CivicLogo';
 import useCarouselMotion from '../hooks/useCarouselMotion';
 const projects=[
-  {name:'Emelinn',slug:'emelinn',category:'Visual design & development',image:'emelinn.jpg'},
+  {name:'RawYogaOlivia',slug:'rawyogaolivia',category:'Brand identity, web design & development',image:'rawyogaolivia.png'},
   {name:'Motion',slug:'motion',category:'Interaction & creative development',image:'motion.jpg'},
   {name:'Affinity',slug:'affinity',category:'Research & interaction design',image:'affinity.jpg'},
   {name:'Spiral',slug:'spiral',category:'Interface design & development',image:'spiral.jpg'},
@@ -62,7 +62,7 @@ export default function Work() {
         </article>;
       })}
     </div>
-    {!spread&&<div className={`project-caption ${current.slug==='civic-watch'?'long-project-title':''}`} aria-live="polite" aria-atomic="true"><div key={current.slug} className="caption-copy"><h2><Link to={`/work/${current.slug}`} aria-label={current.name}><span className="caption-word" aria-hidden="true">{Array.from(current.name).map((letter,index)=><span key={index} style={{'--letter':index}}>{letter===' '?'\u00a0':letter}</span>)}</span></Link></h2><p>{current.category}</p></div><Link className="project-case-link" to={`/work/${current.slug}`}>Case study</Link>{current.slug==='civic-watch'&&<button type="button" className="logo-motion-toggle" aria-pressed={spinPaused} onClick={()=>setSpinPaused(!spinPaused)}>{spinPaused?'Play logo':'Pause logo'}</button>}</div>}
+    {!spread&&<div className={`project-caption ${['civic-watch','rawyogaolivia'].includes(current.slug)?'long-project-title':''}`} aria-live="polite" aria-atomic="true"><div key={current.slug} className="caption-copy"><h2><Link to={`/work/${current.slug}`} aria-label={current.name}><span className="caption-word" aria-hidden="true">{Array.from(current.name).map((letter,index)=><span key={index} style={{'--letter':index}}>{letter===' '?'\u00a0':letter}</span>)}</span></Link></h2><p>{current.category}</p></div><Link className="project-case-link" to={`/work/${current.slug}`}>Case study</Link>{current.slug==='civic-watch'&&<button type="button" className="logo-motion-toggle" aria-pressed={spinPaused} onClick={()=>setSpinPaused(!spinPaused)}>{spinPaused?'Play logo':'Pause logo'}</button>}</div>}
     <div className="project-navigation"><div className="project-choices" aria-label="Choose a project">{projects.map((p,i)=><button type="button" key={p.slug} aria-pressed={active===i} onClick={()=>{select(i);setSpread(false);}}>{p.name}</button>)}</div></div>
   </section>;
 }

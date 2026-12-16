@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { CivicIdentity } from '../components/CivicLogo';
 import CaseLayout, { StorySection } from '../components/CaseLayout';
 const cases = {
@@ -7,23 +7,23 @@ const cases = {
     title:'Civic Watch',category:'School project · Critical & interaction design · 2025',
     deck:'A concept exploring crime reporting, local awareness and the social implications of digital safety tools.',
     facts:[['Context','School project'],['Approach','Critical & Disruptive Design'],['Concept','Community incident reporting'],['Original presentation','March 2025']],
-    image:'/images/civic-watch/logo.svg',imageAlt:'Civic Watch — original visual identity.',next:{title:'Emelinn',slug:'emelinn'},
+    image:'/images/civic-watch/logo.svg',imageAlt:'Civic Watch — original visual identity.',next:{title:'RawYogaOlivia',slug:'rawyogaolivia'},
     sections:[
       ['The concept',['Civic Watch is an app concept for reporting crimes and viewing incidents in a local area. The original project presents a real-time, community-driven safety tool under the message “Stay aware, stay safe.”','The concept sits within a school exploration of Critical and Disruptive Design: using design to question assumptions and consider the social consequences of digital technology.']],
       ['The design question',['The project considers what happens when a familiar product promise — greater awareness and safety — is translated into an interface for community reporting.','Its critical design framing invites questions about whose reports shape an area’s perceived safety, how information is interpreted and what assumptions are built into the experience.']],
       ['Visual identity',['The original identity combines an eye-like circular symbol with a red ribbon form. The rotating presentation brings movement to the identity.','The app screens below are the original school-project artifacts. They present the concept rather than a released service.']]
     ]
   },
-  emelinn: {
-    title:'Emelinn', category:'Client project · Web design & development · 2026',
-    deck:'A quiet digital gallery for an artist whose work deserves the foreground.',
-    facts:[['My role','Visual design & frontend development'],['Context','Stockholm-based tattoo artist'],['Built with','React & CSS'],['Focus','Gallery, responsive layout & booking']],
-    image:'/images/covers/emelinn.jpg', imageAlt:'The Emelinn website pairs large typography with a restrained editorial layout.', live:'https://emelinn.vercel.app', next:{title:'Motion',slug:'motion'},
+  rawyogaolivia: {
+    title:'RawYogaOlivia', category:'Client project · Brand identity & web development · 2026',
+    deck:'An inclusive yoga brand and responsive website built around a direct, human visual language.',
+    facts:[['My role','Brand identity, web design & frontend development'],['Client','Olivia · Yoga teacher'],['Built with','React, Vite & CSS'],['Focus','Visual identity, classes & private booking']],
+    image:'/images/covers/rawyogaolivia.png', imageAlt:'RawYogaOlivia’s coastal yoga imagery, used in the website hero.', live:'https://rawyoga.vercel.app', next:{title:'Motion',slug:'motion'},
     sections:[
-      ['The brief', ['A portfolio website for a Stockholm-based fine-line tattoo artist. The experience needed to introduce the artist, present the work and give visitors a clear route to booking.','I handled the visual design and React implementation, carrying the project from design decisions into a working website.']],
-      ['Visual direction', ['The site uses a monochrome palette, bold typography and generous space. The interface provides a frame for the artist’s work rather than competing with it.','The contrast between oversized type and smaller supporting information creates an editorial hierarchy: establish the identity, explore the work, then find the practical details.']],
-      ['Interaction decisions', ['An infinite-looping coverflow gallery places browsing at the centre of the experience. The gallery brings a sense of movement to the otherwise restrained visual system.','Booking follows a direct, form-free route. This keeps the path from exploring the artist’s work to making contact short and explicit.']],
-      ['What I delivered', ['A responsive React website combining the artist’s identity, a gallery-led presentation and booking information. This project demonstrates my ability to shape a visual direction and implement it in the browser.','A useful next step would be to observe how first-time visitors move between the gallery and booking information, then refine the experience around that behaviour.']]
+      ['The brief', ['Olivia needed a visual identity and website for a yoga practice that welcomes people of different bodies, moods and experience levels. The direction centred on making yoga feel approachable and human.','I developed the brand direction and built the responsive website, from the logo and palette to the page layouts and navigation.']],
+      ['Visual identity', ['The identity combines bold, raw display typography with a muted palette of stone, earth and deep green. An abstract yoga figure connects the logo to the practice.','Coastal photography and generous spacing give the website a grounded feel. The strong type and simple navigation carry the same visual language across the experience.']],
+      ['Website experience', ['The site introduces Olivia’s philosophy, presents Aroma Therapy Yoga, Hatha and Power classes, and provides a direct route to book a private class.','I built the experience in React and Vite, refining image crops, typography and layouts for both mobile and desktop.']],
+      ['What I delivered', ['The result includes a logo and mascot, a colour palette, an introduction screen and a responsive website. The content and visual direction reflect the client’s emphasis on authenticity and inclusion.']]
     ]
   },
   motion: {
@@ -53,6 +53,7 @@ const cases = {
 };
 export default function ProjectCase() {
   const { slug } = useParams();
+  if (slug === 'emelinn') return <Navigate to="/work/rawyogaolivia" replace />;
   const project = cases[slug];
   if (!project) return <main className="not-found" id="main-content"><h1>Project not found.</h1><Link to="/#work" className="text-link">Back to selected work</Link></main>;
   return <CaseLayout {...project} coverContent={slug==='civic-watch'?<CivicIdentity/>:undefined}>{slug==='civic-watch'&&<><div className="civic-screens">{[1,2,3,4].map(n=><img key={n} src={`/images/civic-watch/screen-${n}.png`} alt={`Original Civic Watch app concept, screen ${n}`} loading="lazy"/>)}</div></>}{project.sections.map(([title, paragraphs]) => <StorySection key={title} title={title}>{paragraphs.map(text => <p key={text}>{text}</p>)}</StorySection>)}</CaseLayout>;

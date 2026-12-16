@@ -22,7 +22,7 @@ Run `npm install` if dependencies are missing, then `npm start` for the local pr
 - Homepage elements live in `src/components/`; the profile panel is opened by `Navbar.jsx`.
 - The gallery projects and interaction logic are in `src/components/Work.jsx`. Civic Watch uses the original Wix SVG and app screens in `public/images/civic-watch/`; its five-second Y-axis spin is rendered by `CivicLogo.jsx`, with pause and reduced-motion support.
 - Affinity’s research case study is in `src/pages/ThesisCase.jsx`.
-- Emelinn, Motion and Spiral case studies are in `src/pages/ProjectCase.jsx`.
+- RawYogaOlivia, Motion and Spiral case studies are in `src/pages/ProjectCase.jsx`.
 - Shared case layout is in `src/components/CaseLayout.jsx`.
 - Global typography, responsive layouts and reduced-motion styles are in `src/index.css`.
 - Existing project images and thesis material are in `public/images/`.
